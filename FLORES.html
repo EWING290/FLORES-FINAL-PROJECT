@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Professional Portfolio</title>
+
+    <style>
+        :root {
+            --primary: #111;
+            --accent: #c0df21;
+            --light: #fff;
+            --gray: #3f92c6;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--gray);
+        }
+
+        /* LOGIN BOX */
+        .center-box {
+            width: 350px;
+            margin: 80px auto;
+            padding: 40px;
+            background: var(--light);
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(61, 58, 58, 0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: var(--accent);
+            color: var(--light);
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        #logoutBtn {
+            background: #222;
+        }
+
+        /* PORTFOLIO NAVIGATION */
+        header {
+            background: var(--primary);
+            color: var(--light);
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        /* SECTIONS */
+        .section {
+            display: none;  /* Hide all sections by default */
+            background: var(--light);
+            width: 80%;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN FORM -->
+<div id="loginBox" class="center-box">
+    <h2>"WELCOME TO MY PORTFOLIO"</h2>
+    <input type="text" id="username" placeholder="Username or Email" />
+    <input type="password" id="password" placeholder="Password" />
+    <button onclick="login()">Login</button>
+    <p id="errorMsg" style="color:red; text-align:center; display:none;">Invalid credentials</p>
+</div>
+
+<!-- PORTFOLIO PAGE -->
+<div id="portfolio" style="display:none;">
+
+    <header>
+        <h1>My Professional Portfolio</h1>
+
+        <nav>
+            <button onclick="showSection('aboutSection')">ABOUT ME</button>
+            <button onclick="showSection('hobbiesSection')">HOBBIES</button>
+            <button onclick="showSection('contactSection')">CONTACT</button>
+            <button onclick="showSection('projectSection')">PROJECT</button>
+            <button id="logoutBtn" onclick="logout()">Logout</button>
+        </nav>
+    </header>
+
+    <!-- SECTIONS -->
+    <div id="aboutSection" class="section">
+        <h2>ABOUT ME</h2>
+        <p>I'm Jewel Kriz B. Flores 18 years old from brgy katugasanCabadbaran City Agusan del Norte my birthday is August 25 2007 and my skills is Always observing people and my hobbies is reading books and long ride adventure and I am interested in other things>
+        </p>
+    </div>
+
+    <div id="hobbiesSection" class="section">
+        <h2>HOBBIES</h2>
+        <p>-Long ride Adventures
+           -Reading Books
+           -Drawing
+           -Online Games</p>
+    </div>
+
+    <div id="contactSection" class="section">
+        <h2>CONTACT</h2>
+        <p>-Cellphone number: 09125652027
+
+        -Facebook Account: "https://www.facebook.com/jewelkriz.flores"
+
+        -Email Address: jewelkrizflores01@gmail.com</p>
+    </div>
+
+
+    <div id="projectSection" class="section">
+        <h2>PROJECT</h2>
+        <p><a href= "c:\Users\Jewel Kriz\Downloads\image.jpg">View Image</a>
+                <h4>Main Title The tag is used to show the text "PROJECT" in large, bold letters at the top of the page.</h4>
+
+                 <a href="c:\Users\Jewel Kriz\Downloads\image.jp.jpg">View Image</a>
+                 <h4>This HTML file displays a short example of using JavaScript numbers. It shows how numbers can be written with or without decimals, and then prints two values on the webpage.</h4>
+
+                 <a href="c:\Users\Jewel Kriz\Downloads\image1.jpg">View Image</a>
+                 <h4>The HTML file demonstrates how to create and use a JavaScript function to compute the product of two numbers and display the result on a webpage.</h4>
+  </p>
+    </div>
+
+</div>
+
+<script>
+    /* LOGIN FUNCTION */
+    function login() {
+        let user = document.getElementById("username").value;
+        let pass = document.getElementById("password").value;
+        let error = document.getElementById("errorMsg");
+
+        if (user === "Jewel Kriz" && pass === "Flores01") {
+            localStorage.setItem("loggedIn", "true");
+            showPortfolio();
+        } else {
+            error.style.display = "block";
+        }
+    }
+
+    function showPortfolio() {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("portfolio").style.display = "block";
+
+        showSection('aboutSection'); // Show About Me by default
+    }
+
+    /* SHOW ONLY ONE SECTION AT A TIME */
+    function showSection(sectionId) {
+        let sections = document.querySelectorAll(".section");
+
+        // Hide all sections
+        sections.forEach(sec => sec.style.display = "none");
+
+        // Show the selected one
+        document.getElementById(sectionId).style.display = "block";
+    }
+
+    /* LOGOUT */
+    function logout() {
+        alert("You want to log out?");
+        localStorage.removeItem("loggedIn");
+        location.reload();
+    }
+
+    /* AUTO LOGIN IF STILL LOGGED IN */
+    if (localStorage.getItem("loggedIn") === "true") {
+        showPortfolio();
+    }
+</script>
+
+</body>
+</html>
